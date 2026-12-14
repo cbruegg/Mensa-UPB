@@ -1,6 +1,9 @@
 package com.cbruegg.mensaupb.api
 
 import com.squareup.moshi.Json
+import com.squareup.moshi.JsonAdapter
+import com.squareup.moshi.JsonReader
+import com.squareup.moshi.JsonWriter
 import java.util.Date
 
 data class Restaurant(
@@ -56,6 +59,22 @@ data class JsonDish(
     val badges by lazy { badgesStrings?.mapNotNull { Badge.findById(it) } ?: emptyList() }
 }
 
-data class JsonNutritionalValues(
-    @Json(name = "all") val all: String?
-)
+/**
+ * The Studierendenwerk API has returned nutritional values both as a raw string
+ * and as an object of the form {"all": "..."}; [NutritionalValuesAdapter] accepts either.
+ */
+data class JsonNutritionalValues(val all: String?)
+
+class NutritionalValuesAdapter : JsonAdapter<JsonNutritionalValues>() {
+
+    override fun fromJson(reader: JsonReader): JsonNutritionalValues? =
+        when (val value = reader.readJsonValue()) {
+            is String -> JsonNutritionalValues(value)
+            is Map<*, *> -> JsonNutritionalValues(value["all"] as? String)
+            else -> null
+        }
+
+    override fun toJson(writer: JsonWriter, value: JsonNutritionalValues?) {
+        writer.value(value?.all)
+    }
+}
