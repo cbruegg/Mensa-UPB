@@ -38,6 +38,7 @@ android {
     }
     sourceSets {
         getByName("main").java.srcDirs("src/main/kotlin")
+        getByName("test").java.srcDirs("src/test/kotlin")
     }
 
     buildFeatures {
@@ -125,6 +126,8 @@ dependencies {
     val moshiVersion = "1.15.2"
     implementation("com.squareup.moshi:moshi-adapters:$moshiVersion")
     implementation("com.squareup.moshi:moshi-kotlin:$moshiVersion")
+
+    testImplementation("junit:junit:4.13.2")
 }
 
 buildscript {
