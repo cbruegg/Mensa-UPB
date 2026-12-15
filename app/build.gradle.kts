@@ -15,8 +15,8 @@ android {
         applicationId = "com.cbruegg.mensaupb"
         minSdk = 23
         targetSdk = 36
-        versionCode = 44
-        versionName = "1.7.2"
+        versionCode = 45
+        versionName = "1.7.3"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled = true
 
