@@ -6,7 +6,14 @@
     <string name="allergens">Allergene:</string>
     <string name="allergens_section_title">Allergene</string>
     <string name="badges_section_title">Merkmale</string>
-    <string name="nutritional_values">Nährwerte</string>
+    <string name="nutritional_values">Nährwerte pro 100 g</string>
+    <string name="nutrition_energy">Brennwert</string>
+    <string name="nutrition_fat">Fett</string>
+    <string name="nutrition_saturated_fat">davon gesättigte Fettsäuren</string>
+    <string name="nutrition_carbohydrates">Kohlenhydrate</string>
+    <string name="nutrition_sugar">davon Zucker</string>
+    <string name="nutrition_protein">Eiweiß</string>
+    <string name="nutrition_salt">Salz</string>
     <string name="price_section_title">Preis</string>
     <string name="vegan">vegan</string>
     <string name="vegetarian">vegetarisch</string>

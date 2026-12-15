@@ -172,7 +172,7 @@ class DishDetailsActivity : AppCompatActivity() {
             appendSection(getString(R.string.price_section_title), priceText, sectionLabelColor, secondaryTextColor)
             appendSection(getString(R.string.badges_section_title), badgesText.orEmpty(), sectionLabelColor, secondaryTextColor)
             appendSection(getString(R.string.allergens_section_title), allergensText.orEmpty(), sectionLabelColor, secondaryTextColor)
-            appendSection(getString(R.string.nutritional_values), nutritionalValuesText.orEmpty(), sectionLabelColor, secondaryTextColor)
+            appendSection(getString(R.string.nutritional_values), localizeNutritionalValuesText(this@DishDetailsActivity, nutritionalValuesText).orEmpty(), sectionLabelColor, secondaryTextColor)
         }.trimEnd()
     }
 

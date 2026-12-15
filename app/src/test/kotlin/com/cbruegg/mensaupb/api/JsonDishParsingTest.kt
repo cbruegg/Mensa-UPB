@@ -45,4 +45,61 @@ class JsonDishParsingTest {
         assertNull(dishes[2].nutritionalValues?.all)
         assertNull(dishes[3].nutritionalValues)
     }
+
+    @Test
+    fun `parses individual nutritional value fields`() {
+        val dishes = adapter.fromJson(
+            "[" + dishJson(
+                """
+                {
+                    "all": "Brennwert=384 kJ (92 kcal), Fett=2,9g",
+                    "calorific_value": "384 kJ (92 kcal)",
+                    "fat": "2,9g",
+                    "saturated_fat": "0,7g",
+                    "carbohydrates": "12,5g",
+                    "sugar": "2,9g",
+                    "protein": "3,1g",
+                    "salt": "0,6g"
+                }
+                """.trimIndent()
+            ) + "]"
+        )!!
+
+        val values = dishes[0].nutritionalValues!!
+        assertEquals("384 kJ (92 kcal)", values.calorificValue)
+        assertEquals("2,9g", values.fat)
+        assertEquals("0,7g", values.saturatedFat)
+        assertEquals("12,5g", values.carbohydrates)
+        assertEquals("2,9g", values.sugar)
+        assertEquals("3,1g", values.protein)
+        assertEquals("0,6g", values.salt)
+        assert(values.hasStructuredValues)
+    }
+
+    @Test
+    fun `storage text round-trips structured values and rejects empty ones`() {
+        val values = JsonNutritionalValues(
+            all = "Brennwert=384 kJ (92 kcal), Fett=2,9g",
+            calorificValue = "384 kJ (92 kcal)",
+            fat = "2,9g",
+            salt = "0,6g"
+        )
+        val storageText = values.toNutritionalValuesStorageText()!!
+
+        val restored = parseNutritionalValuesStorageText(storageText)!!
+        assertEquals("384 kJ (92 kcal)", restored.calorificValue)
+        assertEquals("2,9g", restored.fat)
+        assertEquals("0,6g", restored.salt)
+        assert(restored.hasStructuredValues)
+
+        // No usable values -> nothing is stored
+        assertNull(
+            JsonNutritionalValues(all = "-", calorificValue = "", fat = " ")
+                .toNutritionalValuesStorageText()
+        )
+        assertNull(JsonNutritionalValues(all = null).toNutritionalValuesStorageText())
+
+        // Legacy raw text is not JSON -> falls back to raw display
+        assertNull(parseNutritionalValuesStorageText("Brennwert=384 kJ (92 kcal), Fett=2,9g"))
+    }
 }

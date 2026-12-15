@@ -5,7 +5,14 @@
     <string name="allergens">Allergens:</string>
     <string name="allergens_section_title">Allergens</string>
     <string name="badges_section_title">Properties</string>
-    <string name="nutritional_values">Nutritional values</string>
+    <string name="nutritional_values">Nutritional values per 100 g</string>
+    <string name="nutrition_energy">Energy</string>
+    <string name="nutrition_fat">Fat</string>
+    <string name="nutrition_saturated_fat">of which saturated fat</string>
+    <string name="nutrition_carbohydrates">Carbohydrates</string>
+    <string name="nutrition_sugar">of which sugar</string>
+    <string name="nutrition_protein">Protein</string>
+    <string name="nutrition_salt">Salt</string>
     <string name="price_section_title">Price</string>
     <string name="vegan">vegan</string>
     <string name="vegetarian">vegetarian</string>

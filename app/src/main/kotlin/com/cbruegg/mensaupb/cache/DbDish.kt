@@ -7,6 +7,7 @@ import com.cbruegg.mensaupb.util.LanguageStringSelector
 import com.cbruegg.mensaupb.api.Badge
 import com.cbruegg.mensaupb.api.JsonDish
 import com.cbruegg.mensaupb.api.PriceType
+import com.cbruegg.mensaupb.api.toNutritionalValuesStorageText
 import io.requery.CascadeAction
 import io.requery.Column
 import io.requery.Entity
@@ -151,6 +152,6 @@ fun Iterable<JsonDish>.toDbDishes(restaurant: DbRestaurant) = map { dish ->
         setPriceType(dish.priceType)
         setImageUrl(dish.imageUrl)
         setThumbnailImageUrl(dish.thumbnailImageUrl)
-        setNutritionalValuesText(dish.nutritionalValues?.all?.takeUnless { it.isBlank() })
+        setNutritionalValuesText(dish.nutritionalValues?.toNutritionalValuesStorageText())
     }
 }
